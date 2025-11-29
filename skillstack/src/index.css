@@ -1,0 +1,257 @@
+/* ---------- THEME ---------- */
+:root {
+  --bg: #050608;
+  --bg-elevated: #101218;
+  --border-subtle: #232635;
+  --border-strong: #2f3544;
+  --accent: #4fd1c5;      /* soft teal */
+  --accent-strong: #38b2ac;
+  --text-main: #f5f7fb;
+  --text-muted: #a0aec0;
+  --danger: #e53e3e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+/* ---------- LAYOUT ---------- */
+
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3.5rem;
+}
+
+.app-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ---------- TYPOGRAPHY ---------- */
+
+h1 {
+  margin: 0 0 0.4rem;
+  font-size: 2.1rem;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.app-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.panel h2 {
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- PANELS / CARDS ---------- */
+
+.panel {
+  background: var(--bg-elevated);
+  border-radius: 12px;
+  padding: 1.5rem 1.6rem;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* separator between sections */
+.section-divider {
+  height: 1px;
+  margin: 0.3rem 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--border-subtle),
+    transparent
+  );
+}
+
+/* ---------- FORM ---------- */
+
+form {
+  margin-top: 0.6rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1.1fr;
+  gap: 1rem 1.75rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+}
+
+.form-field label {
+  margin-bottom: 0.35rem;
+  color: var(--text-muted);
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  margin-top: 1.3rem;
+}
+
+/* stack form on small screens */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Inputs / Selects / Textareas */
+
+input,
+select,
+textarea {
+  background-color: #05060a;
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+input::placeholder {
+  color: #60697e;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(79, 209, 197, 0.35);
+  background-color: #07090f;
+}
+
+/* ---------- BUTTON ---------- */
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--accent);
+  color: #020203;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background-color 0.15s ease, transform 0.1s ease,
+    box-shadow 0.15s ease;
+  box-shadow: 0 8px 18px rgba(56, 178, 172, 0.35);
+}
+
+button:hover {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(56, 178, 172, 0.45);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(56, 178, 172, 0.3);
+}
+
+/* ---------- TABLE ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-muted);
+  background-color: #151824;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #0d1018;
+}
+
+tbody tr:hover {
+  background-color: #181c28;
+}
+
+/* ---------- DASHBOARD ---------- */
+
+.dashboard-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 0.75rem 0 1rem;
+  font-size: 0.9rem;
+}
+
+.dashboard-metrics span {
+  color: var(--text-muted);
+}
+
+.dashboard-metrics strong {
+  color: var(--accent);
+}
+
+.dashboard-list {
+  margin-top: 0.4rem;
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+}
+
+.dashboard-list li {
+  margin: 0.25rem 0;
+}
+
+/* ---------- MISC ---------- */
+
+a {
+  color: var(--accent);
+}
